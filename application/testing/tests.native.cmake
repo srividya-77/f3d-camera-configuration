@@ -1,5 +1,6 @@
 ## Tests file formats from native plugin
 f3d_test(NAME TestPLY DATA suzanne.ply)
+f3d_test(NAME TestLYS DATA bunny.lys)
 f3d_test(NAME TestOBJ DATA world.obj)
 f3d_test(NAME TestOBJUnlit DATA cube_unlit.obj)
 f3d_test(NAME TestOBJ16bits DATA cube_16bits.obj)
@@ -105,6 +106,7 @@ f3d_test(NAME TestPipedSPZ DATA hornedlizard_small_d0.spz ARGS --coloring-mode=d
 if(F3D_MODULE_WEBP)
   f3d_test(NAME TestPipedSOG DATA tiny.sog ARGS --coloring-mode=direct --point-sprites-absolute-size --point-sprites-size=1 PIPED_READER SOG PIPED)
 endif()
+f3d_test(NAME TestPipedLYS DATA bunny.lys PIPED_READER LYS PIPED)
 f3d_test(NAME TestPipedInvalid DATA suzanne.ply ARGS --force-reader=QuakeMDL PIPED_READER QuakeMDL REGEXP "Input stream could not be loaded" NO_BASELINE PIPED)
 
 if(VTK_VERSION VERSION_GREATER_EQUAL 9.5.20250923)
@@ -187,6 +189,7 @@ if(VTK_VERSION VERSION_GREATER_EQUAL 9.7.20261016)
     f3d_test(NAME TestDefaultConfigFileEXR DATA Rec709.exr CONFIG config_build LONG_TIMEOUT UI SKIP_GLES)
   endif()
   f3d_test(NAME TestDefaultConfigFilePLY DATA suzanneRGBA.ply CONFIG config_build LONG_TIMEOUT UI SKIP_GLES)
+  f3d_test(NAME TestDefaultConfigFileLYS DATA bunny.lys CONFIG config_build LONG_TIMEOUT UI SKIP_GLES)
   f3d_test(NAME TestDefaultConfigFileAndCommand DATA suzanne.stl ARGS --up=-Y --camera-direction=-1,0.5,-1 CONFIG config_build LONG_TIMEOUT UI SKIP_GLES)
   f3d_test(NAME TestDefaultConfigTranslucent DATA red_translucent_monkey.gltf CONFIG config_build LONG_TIMEOUT UI SKIP_GLES)
   f3d_test(NAME TestDefaultConfigRemoveEmptyFileGroups DATA invalid_body.vtp cow.vtp CONFIG config_build LONG_TIMEOUT UI SKIP_GLES)
@@ -205,6 +208,7 @@ endif()
 if(F3D_MODULE_WEBP)
   f3d_test(NAME TestThumbnailConfigFileWebP DATA image.webp CONFIG thumbnail_build LONG_TIMEOUT THRESHOLD 0.07 DEFAULT_HDRI) # Threshold is needed even for newer VTK
 endif()
+f3d_test(NAME TestThumbnailConfigFileLYS DATA bunny.lys CONFIG thumbnail_build LONG_TIMEOUT DEFAULT_HDRI)
 
 # Specular has been modified at grazing angles for when F0 != 0.04
 # https://gitlab.kitware.com/vtk/vtk/-/merge_requests/13970
