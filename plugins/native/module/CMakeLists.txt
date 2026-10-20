@@ -4,6 +4,7 @@ set(classes
   vtkF3DSPZReader
   vtkF3DSplatReader
   vtkF3DPLYReader
+  vtkF3DLYSReader
   )
 
 if(F3D_MODULE_WEBP)

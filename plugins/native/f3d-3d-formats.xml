@@ -49,4 +49,8 @@
     <comment>Spatially ordered gaussians</comment>
     <glob pattern="*.sog"/>
   </mime-type>
+  <mime-type type="application/vnd.lys">
+    <comment>Lychee Slicer file</comment>
+    <glob pattern="*.lys"/>
+  </mime-type>
 </mime-info>
