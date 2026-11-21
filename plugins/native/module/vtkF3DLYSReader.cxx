@@ -95,6 +95,11 @@ int vtkF3DLYSReader::RequestData(
     vtkErrorMacro("Failed to parse LYS JSON manifest: " << e.what());
     return 0;
   }
+  if (!manifest.contains("mangoFiles"))
+  {
+    vtkErrorMacro("LYS JSON manifest does not contain a \"mangoFiles\" key");
+    return 0;
+  }
   const auto& mangoFiles = manifest["mangoFiles"];
   std::string geomKey;
   uint64_t geomOffset = 0;
